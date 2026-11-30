@@ -1,14 +1,13 @@
 // import SosButton  from "./components/SosButton";
 import { Header } from "./components/Header";
-import Trustedcontact from "./components/Trustedcontact";
+import Trustedcontacts from './components/TrustedContact'
 import VoiceAssistant from "./components/VoiceAssistant";
 export default function App() {
   return (
-    <div>
+    <div className="mx-5 my-5">
       <Header />
-      {/* <SosButton /> */}
-      <Trustedcontact/>
       <VoiceAssistant/>
+     <Trustedcontacts/>
     </div>
   )
 }

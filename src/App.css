@@ -17,10 +17,11 @@
 }
 
 .sidebar-hidden {
-     position: fixed;
+    position: fixed;
     top: 0;
     right: -500%;
     width: 350px;
+    height:700px;
     background: #111827;
     color: #f9fafb;
     z-index: 100;

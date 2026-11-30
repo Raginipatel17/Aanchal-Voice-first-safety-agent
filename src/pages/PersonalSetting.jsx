@@ -23,14 +23,36 @@ export default function PersonalSetting({className,closeSidebar}) {
             );
         }
     };
-    const handlesubmit=(e)=>{
-        e.preventDefault();
-        console.log(e);
+    const handlesubmit = (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+
+    const preferences = {
+        name: formData.get('name'),
+        phrase: formData.get('phrase'),
+        contacts: contacts,
+        language: formData.get('language'),
+        locationShare: formData.get('locationShare') === 'on'
     };
+
+    localStorage.setItem(
+        'aanchalPreferences',
+        JSON.stringify(preferences)
+    );
+    
+    // window.dispatchEvent(
+    //     new Event('aanchalPreferencesUpdated')
+    // );
+
+    alert('Your preferences have been saved!');
+
+    closeSidebar?.();
+};
   return (
     <div className={className}>
         
-<form className="max-w-lg mx-auto  p-6 sm:p-8 rounded-2xl shadow-lg border border-gray-100 space-y-6">
+<form onSubmit={handlesubmit} className="max-w-lg mx-auto  p-6 sm:p-8 rounded-2xl shadow-lg border border-gray-100 space-y-6">
 
     <div>
         <div className='flex justify-between items-end'>
@@ -211,7 +233,6 @@ export default function PersonalSetting({className,closeSidebar}) {
 
     <button
         type="submit"
-        onClick={handlesubmit}
         className="w-full bg-black hover:bg-black text-white font-medium py-3 rounded-xl transition duration-200 shadow-md cursor-pointer"
     >
         Save My Preferences
