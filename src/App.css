@@ -5,7 +5,7 @@
     position: fixed;
     top: 0;
     right: 0;
-    width: 350px;
+    /* width: 350px; */
     height:700px;
     background: #111827;
     color: #f9fafb;
@@ -20,7 +20,7 @@
     position: fixed;
     top: 0;
     right: -500%;
-    width: 350px;
+    /* width: 350px; */
     height:700px;
     background: #111827;
     color: #f9fafb;
@@ -32,4 +32,7 @@
 }
 input{
     color:black;
+}
+button{
+    cursor: pointer;
 }
