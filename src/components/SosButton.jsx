@@ -1,13 +1,18 @@
-import {Mic} from "lucide-react";
+import { Mic} from 'lucide-react';
 import {MicOff} from "lucide-react";
-import { useState } from "react";
 import '../App.css'
-export default function SosButton() {
-  const [micOn, setMicOn] = useState(false);
+export default function SosButton({islistening,onClick}) {
+ 
   return (
-    <button className="sos-button" onClick={()=>{setMicOn(!micOn)}}>
-      {micOn?<Mic />:<MicOff />}
+    <div className="flex justify-center items-center m-4">
+    <button className='border-4  cursor-pointer rounded-full p-10' onClick={onClick}>
+      {islistening?
+        <Mic size={200} color="#3b82f6" strokeWidth={1.5}  fill="#dbeafe"/>
+   
+    :<MicOff size={200} color="#ff0000" strokeWidth={1.5}  fill="#ff6e6e"/>}
       
     </button>
+
+    </div>
   )
 }
