@@ -10,6 +10,8 @@ import {
 } from "lucide-react";
 
 function VoiceAssistant() {
+    const API_BASE_URL =
+    import.meta.env.VITE_API_URL || "http://localhost:5000";
   const [text, setText] = useState([]);
   const [reply,setReply]=useState([]);
   const [listening, setListening] = useState(false);  
@@ -384,7 +386,7 @@ const startListening = async() => {
             );
             
             // FIRST: Try Gemini
-            const sendmessage = await fetch("http://localhost:5000/chat", {
+            const sendmessage = await fetch(`${API_BASE_URL}/chat`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
